@@ -6,8 +6,8 @@ import chromadb
 from sentence_transformers import SentenceTransformer
 
 
-CHUNK_FILE = "docs/chunk_docs/chunks.json"
-DB_PATH = "database/chroma_db"
+CHUNK_FILE = "1_docs/chunk_docs/chunks.json"
+DB_PATH = "2_database/chroma_db"
 COLLECTION_NAME = "pdf_collection"
 
 
@@ -54,7 +54,8 @@ def store_embeddings():
         collection.add(
             ids=[chunk["id"]],
             documents=[chunk["text"]],
-            embeddings=[embedding]
+            embeddings=[embedding],
+            metadatas=[{"source": chunk.get("source", "")}]
         )
 
     print("Embeddings stored successfully")
