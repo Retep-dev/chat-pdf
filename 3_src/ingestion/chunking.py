@@ -23,7 +23,7 @@ pytesseract.pytesseract.tesseract_cmd = (
 
 
 # ==========================================
-# OCR PDF EXTRACTION
+# OCR PDF EXTRACt
 # ==========================================
 
 def extract_text_from_pdf(pdf_path):
